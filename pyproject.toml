@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fixppt"
+version = "0.1.0"
+description = "Offline PPTX rule scanner and autofixer for screen design specifications"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["lxml>=4.9", "PyYAML>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "python-pptx>=1.0.2"]
+
+[project.scripts]
+fixppt = "fixppt.cli:main"
+
+[tool.setuptools]
+packages = ["fixppt"]
+
+[tool.setuptools.package-data]
+fixppt = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

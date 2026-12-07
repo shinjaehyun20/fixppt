@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPTX 규칙 검사 리포트</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: clamp(1rem, 4vw, 3rem); color: #20242b; }
+h1 { font-size: 1.6rem; } .scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: .65rem; border-bottom: 1px solid #c8cdd1; }
+th { background: #eef1f2; white-space: nowrap; }
+td { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style></head><body>
+<h1>PPTX 규칙 검사 리포트</h1>
+<p>sample.pptx · 위반 5건</p>
+<div class="scroll"><table><thead><tr><th scope="col">슬라이드</th><th scope="col">도형 ID</th><th scope="col">도형명</th><th scope="col">텍스트</th><th scope="col">규칙</th><th scope="col">심각도</th><th scope="col">설명</th><th scope="col">관련 도형 ID</th><th scope="col">XML 파트</th></tr></thead>
+<tbody><tr><td>1</td><td>2</td><td>주문 화면 제목</td><td>주문 상세 화면</td><td>R1</td><td>warning</td><td>도형 효과 목록, 바깥쪽 그림자, 테마 효과 참조</td><td></td><td>ppt/slides/slide1.xml</td></tr><tr><td>1</td><td>3</td><td>단어 1</td><td>주문 상태</td><td>R2</td><td>warning</td><td>인접한 텍스트박스 2개를 병합할 수 있습니다.</td><td>3, 4</td><td>ppt/slides/slide1.xml</td></tr><tr><td>1</td><td>5</td><td>폐기 메뉴</td><td>환불내역</td><td>R3</td><td>warning</td><td>삭제 메뉴 사전과 일치합니다 (환불내역).</td><td></td><td>ppt/slides/slide1.xml</td></tr><tr><td>1</td><td>3</td><td>Notes Placeholder 2</td><td>검토 담당 @agy 확인</td><td>R3</td><td>warning</td><td>@agy 검토 표기가 있습니다.</td><td></td><td>ppt/notesSlides/notesSlide1.xml</td></tr><tr><td>2</td><td></td><td>코멘트 1</td><td>버튼 문구 @agy 최종 점검</td><td>R3</td><td>warning</td><td>@agy 검토 표기가 있습니다.</td><td></td><td>ppt/comments/comment1.xml</td></tr></tbody></table></div>
+</body></html>

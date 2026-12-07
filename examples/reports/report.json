@@ -1,0 +1,69 @@
+{
+  "source": "sample.pptx",
+  "total": 5,
+  "by_rule": {
+    "R1": 1,
+    "R2": 1,
+    "R3": 3
+  },
+  "findings": [
+    {
+      "rule_id": "R1",
+      "severity": "warning",
+      "slide": 1,
+      "shape_id": "2",
+      "shape_name": "주문 화면 제목",
+      "text": "주문 상세 화면",
+      "message": "도형 효과 목록, 바깥쪽 그림자, 테마 효과 참조",
+      "part": "ppt/slides/slide1.xml",
+      "related_ids": []
+    },
+    {
+      "rule_id": "R2",
+      "severity": "warning",
+      "slide": 1,
+      "shape_id": "3",
+      "shape_name": "단어 1",
+      "text": "주문 상태",
+      "message": "인접한 텍스트박스 2개를 병합할 수 있습니다.",
+      "part": "ppt/slides/slide1.xml",
+      "related_ids": [
+        "3",
+        "4"
+      ]
+    },
+    {
+      "rule_id": "R3",
+      "severity": "warning",
+      "slide": 1,
+      "shape_id": "5",
+      "shape_name": "폐기 메뉴",
+      "text": "환불내역",
+      "message": "삭제 메뉴 사전과 일치합니다 (환불내역).",
+      "part": "ppt/slides/slide1.xml",
+      "related_ids": []
+    },
+    {
+      "rule_id": "R3",
+      "severity": "warning",
+      "slide": 1,
+      "shape_id": "3",
+      "shape_name": "Notes Placeholder 2",
+      "text": "검토 담당 @agy 확인",
+      "message": "@agy 검토 표기가 있습니다.",
+      "part": "ppt/notesSlides/notesSlide1.xml",
+      "related_ids": []
+    },
+    {
+      "rule_id": "R3",
+      "severity": "warning",
+      "slide": 2,
+      "shape_id": "",
+      "shape_name": "코멘트 1",
+      "text": "버튼 문구 @agy 최종 점검",
+      "message": "@agy 검토 표기가 있습니다.",
+      "part": "ppt/comments/comment1.xml",
+      "related_ids": []
+    }
+  ]
+}

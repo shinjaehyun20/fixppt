@@ -1,0 +1,13 @@
+rules:
+  R1:
+    enabled: true
+  R2:
+    enabled: true
+    gap_pt: 8
+    y_tolerance_pt: 3
+  R3:
+    enabled: true
+    terms:
+      - 환불내역
+      - 취소내역
+      - 배송조회

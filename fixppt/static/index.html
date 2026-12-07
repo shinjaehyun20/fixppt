@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>FixPPT · 화면설계서 규칙 검사</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrapper masthead">
+      <div class="wordmark"><span class="logo" aria-hidden="true"></span>FixPPT</div>
+      <span class="product">화면설계서 교정</span>
+      <span class="local"><span aria-hidden="true"></span>로컬 실행 중</span>
+    </div>
+  </header>
+  <main class="wrapper">
+    <div class="intro">
+      <h1>PPTX 규칙 검사</h1>
+      <p>화면설계서를 업로드하고, 규칙 위반을 확인한 뒤 수정본을 내려받으세요.</p>
+    </div>
+    <form id="scan-form">
+      <div class="setup">
+        <section class="card source-panel" aria-labelledby="file-heading">
+          <h2 id="file-heading">원본 파일</h2>
+          <div class="drop-area" id="drop-area">
+            <input type="file" id="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" aria-label="원본 PPTX 파일 선택">
+            <label class="drop-label" for="file">
+              <span class="deck-icon" aria-hidden="true"><span></span></span>
+              <strong id="file-title">PPTX 파일을 여기에 놓으세요</strong>
+              <span class="file-info" id="file-info">.pptx · 최대 32 MiB</span>
+              <span class="browse" id="browse">파일 선택</span>
+            </label>
+          </div>
+        </section>
+        <section class="card rule-panel" aria-labelledby="rule-heading">
+          <h2 id="rule-heading">검사 규칙</h2>
+          <div class="rule-list">
+            <label class="rule">
+              <span class="rule-code r1">R1</span>
+              <span class="rule-copy"><strong>그림자 제거</strong><small>도형과 텍스트 상자의 그림자 효과</small></span>
+              <input type="checkbox" name="rule" value="R1" checked>
+            </label>
+            <label class="rule">
+              <span class="rule-code r2">R2</span>
+              <span class="rule-copy"><strong>분리 텍스트 병합</strong><small>단어 단위로 나뉜 인접 텍스트 상자</small></span>
+              <input type="checkbox" name="rule" value="R2" checked>
+            </label>
+            <label class="rule">
+              <span class="rule-code r3">R3</span>
+              <span class="rule-copy"><strong>메뉴 잔재 · 코멘트 정리</strong><small>사전의 메뉴 단어와 노트·코멘트의 @agy</small></span>
+              <input type="checkbox" name="rule" value="R3" checked>
+            </label>
+          </div>
+          <button type="submit" class="primary" id="scan" disabled>규칙 검사 <span aria-hidden="true">→</span></button>
+        </section>
+      </div>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <section class="results" aria-labelledby="results-heading">
+      <div class="results-title">
+        <h2 id="results-heading" tabindex="-1">검사 결과 <span id="total" class="total" hidden></span></h2>
+        <span id="result-file"></span>
+      </div>
+      <div class="empty" id="empty">검사가 끝나면 여기에 슬라이드별 위반 항목이 표시됩니다.</div>
+      <div id="result-content" hidden>
+        <div class="toolbar">
+          <div class="views" role="group" aria-label="결과 보기 방식">
+            <button type="button" id="list-view" aria-pressed="true">전체 목록</button>
+            <button type="button" id="slide-view" aria-pressed="false">슬라이드별</button>
+          </div>
+          <label for="slide-filter">슬라이드 <select id="slide-filter"><option value="">전체</option></select></label>
+        </div>
+        <div id="findings"></div>
+        <div class="fix-box">
+          <div class="fix-options" id="fix-options">
+            <h3>수정본 옵션</h3>
+            <label><input type="checkbox" id="merge"> R2 병합 후보 적용</label>
+            <label><input type="checkbox" id="purge"> R3 메뉴 잔재·표기 삭제</label>
+            <p id="fix-help"></p>
+          </div>
+          <button type="button" class="primary" id="download" aria-describedby="fix-help"><span id="download-label">수정본 다운로드</span> <span aria-hidden="true">↓</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
