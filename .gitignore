@@ -9,3 +9,13 @@ out/
 .pytest_cache/
 __pycache__/
 .xray-cache/
+
+logs/
+*.log
+*.db-wal
+*.db-shm
+*.sqlite3
+.env
+.env.*
+secrets/
+.audit-temp/

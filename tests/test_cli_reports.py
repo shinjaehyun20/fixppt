@@ -17,7 +17,7 @@ def finding():
 
 
 def test_scan_writes_all_formats(tmp_path, monkeypatch, finding):
-    source = tmp_path / "<input>.pptx"
+    source = tmp_path / "input & sample.pptx"
     source.touch()
     monkeypatch.setattr(cli, "scan", lambda source, config: [finding])
     report = tmp_path / "new" / "report.json"
@@ -55,7 +55,12 @@ def test_scan_rejects_colliding_paths(tmp_path, capsys, collision):
     if collision == "hardlink":
         dest.hardlink_to(source)
     elif collision == "symlink":
-        dest.symlink_to(rules)
+        try:
+            dest.symlink_to(rules)
+        except OSError as exc:
+            if getattr(exc, "winerror", None) == 1314:
+                pytest.skip("Windows does not permit symlinks for this account")
+            raise
     second = aliases.get(collision, tmp_path / "unrelated")
     args = ["scan", str(source), "--rules", str(rules), "--report", str(dest), "--md", str(second)]
     assert cli.main(args) == 2

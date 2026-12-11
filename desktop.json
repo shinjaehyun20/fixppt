@@ -1,0 +1,9 @@
+{
+  "name": "PPTX 규격 자동수정",
+  "command": [
+    "-m",
+    "fixppt.web",
+    "--port",
+    "0"
+  ]
+}
